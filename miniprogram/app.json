@@ -9,7 +9,9 @@
     "pages/archives/edit",
     "pages/archives/switch",
     "pages/reports/list",
-    "pages/astrolabe-parameters/index"
+    "pages/astrolabe-parameters/index",
+    "pages/agreement/index",
+    "pages/webview/index"
   ],
   "window": {
     "navigationBarTextStyle": "black",

@@ -1,0 +1,147 @@
+/* pages/agreement/index.less */
+page {
+  min-height: 100%;
+  background: #ffffff;
+}
+
+.agreement-page {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  width: 100%;
+  min-height: 100vh;
+  box-sizing: border-box;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  margin-top: 240rpx;
+}
+
+.brand-logo {
+  display: block;
+  width: 156rpx;
+  height: 156rpx;
+}
+
+.brand-name {
+  display: block;
+  width: 240rpx;
+  margin-top: 22rpx;
+}
+
+.login-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  box-sizing: border-box;
+  flex-direction: column;
+  padding: 0 48rpx calc(80rpx + env(safe-area-inset-bottom));
+}
+
+.wechat-login-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 542rpx;
+  height: 104rpx;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 52rpx;
+  color: #ffffff;
+  font-size: 32rpx;
+  font-weight: 400;
+  line-height: 104rpx;
+  letter-spacing: 1rpx;
+  background: #47c973;
+  box-shadow: 0 14rpx 30rpx rgba(71, 201, 115, 0.22);
+  transition: opacity 160ms ease, transform 160ms ease;
+}
+
+.wechat-login-button::after {
+  border: 0;
+}
+
+.wechat-login-button--pressed {
+  opacity: 0.86;
+  transform: scale(0.985);
+}
+
+.wechat-login-button--disabled {
+  color: rgba(255, 255, 255, 0.9);
+  background: #a9dfbb;
+  box-shadow: none;
+  opacity: 1;
+}
+
+.agreement-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin-top: 28rpx;
+}
+
+.agreement-checkbox {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32rpx;
+  height: 32rpx;
+  margin-top: 4rpx;
+  margin-right: 16rpx;
+  box-sizing: border-box;
+  flex-shrink: 0;
+  border: 2rpx solid #c8c8c8;
+  border-radius: 50%;
+  background: #ffffff;
+  transition: background-color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.agreement-checkbox--checked {
+  border-color: #47c973;
+  background: #47c973;
+}
+
+.agreement-checkbox--pressed {
+  transform: scale(0.9);
+}
+
+.checkmark {
+  width: 14rpx;
+  height: 8rpx;
+  margin-top: -3rpx;
+  border-bottom: 3rpx solid #ffffff;
+  border-left: 3rpx solid #ffffff;
+  transform: rotate(-45deg);
+}
+
+.agreement-copy {
+  display: flex;
+  align-items: baseline;
+  min-width: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  color: #666666;
+  font-size: 24rpx;
+  line-height: 36rpx;
+}
+
+.agreement-text,
+.agreement-link {
+  min-width: 0;
+  line-height: 36rpx;
+}
+
+.agreement-link {
+  color: #4a90e2;
+}

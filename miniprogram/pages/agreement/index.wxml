@@ -1,0 +1,53 @@
+<!-- pages/agreement/index.wxml -->
+<view class="agreement-page">
+  <view class="brand-area">
+    <image
+      class="brand-logo"
+      src="/assets/images/logo.png"
+      mode="aspectFit"
+      aria-label="问问星座 Logo"
+    />
+    <image
+      class="brand-name"
+      src="/assets/images/logo-subtitle.png"
+      mode="widthFix"
+      aria-label="问问星座"
+    />
+  </view>
+
+  <view class="login-area">
+    <button
+      class="wechat-login-button {{!agreed || loggingIn ? 'wechat-login-button--disabled' : ''}}"
+      disabled="{{!agreed || loggingIn}}"
+      hover-class="wechat-login-button--pressed"
+      bindtap="handleLogin"
+    >微信快捷登录</button>
+
+    <view class="agreement-row">
+      <view
+        class="agreement-checkbox {{agreed ? 'agreement-checkbox--checked' : ''}}"
+        bindtap="toggleAgreement"
+        hover-class="agreement-checkbox--pressed"
+        role="checkbox"
+        aria-checked="{{agreed}}"
+        aria-label="同意用户协议和隐私政策"
+      >
+        <view wx:if="{{agreed}}" class="checkmark"></view>
+      </view>
+      <view class="agreement-copy">
+        <text class="agreement-text">我已阅读并同意</text>
+        <text
+          class="agreement-link"
+          data-type="license"
+          bindtap="openAgreement"
+        >《用户服务协议》</text>
+        <text class="agreement-text">和</text>
+        <text
+          class="agreement-link"
+          data-type="privacy"
+          bindtap="openAgreement"
+        >《隐私政策》</text>
+      </view>
+    </view>
+  </view>
+</view>
