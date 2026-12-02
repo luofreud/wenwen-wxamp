@@ -465,6 +465,12 @@ Page({
     })
   },
 
+  openAppDownload() {
+    wx.navigateTo({
+      url: '/pages/webview/index?type=app-download',
+    })
+  },
+
   handleFortuneCardTap() {
     if (this.data.fortuneState !== 'error') return
     const archive = archiveStore.selectedArchive

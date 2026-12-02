@@ -3,7 +3,7 @@ interface WebViewPageOptions {
   type?: string
 }
 
-const AGREEMENT_PAGES = {
+const WEBVIEW_PAGES = {
   service: {
     title: '用户服务协议',
     url: 'https://m.wenwenxingzuo.com/user-service.html',
@@ -12,17 +12,27 @@ const AGREEMENT_PAGES = {
     title: '隐私政策',
     url: 'https://m.wenwenxingzuo.com/privacy_policy.html',
   },
+  appDownload: {
+    title: '下载问问星座',
+    url: 'https://m.wenwenxingzuo.com/download.html',
+  },
 } as const
+
+type WebViewPage = (typeof WEBVIEW_PAGES)[keyof typeof WEBVIEW_PAGES]
+
+function resolveWebViewPage(type: string | undefined): WebViewPage {
+  if (type === 'privacy') return WEBVIEW_PAGES.privacy
+  if (type === 'app-download') return WEBVIEW_PAGES.appDownload
+  return WEBVIEW_PAGES.service
+}
 
 Page({
   data: {
-    url: AGREEMENT_PAGES.service.url,
+    url: WEBVIEW_PAGES.service.url,
   },
 
   onLoad(options: WebViewPageOptions) {
-    const page = options.type === 'privacy'
-      ? AGREEMENT_PAGES.privacy
-      : AGREEMENT_PAGES.service
+    const page = resolveWebViewPage(options.type)
 
     this.setData({ url: page.url })
     wx.setNavigationBarTitle({ title: page.title })

@@ -188,6 +188,8 @@
     class="app-banner"
     src="https://xzxyshijin.oss-cn-hangzhou.aliyuncs.com/shuijingTP/home-banner.png"
     mode="widthFix"
+    bindtap="openAppDownload"
+    role="button"
     aria-label="问问星座APP，真人专业解析"
   />
 
