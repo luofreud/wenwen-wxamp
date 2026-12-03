@@ -16,12 +16,21 @@
   </view>
 
   <view class="login-area">
-    <button
-      class="wechat-login-button {{!agreed || loggingIn ? 'wechat-login-button--disabled' : ''}}"
-      disabled="{{!agreed || loggingIn}}"
-      hover-class="wechat-login-button--pressed"
-      bindtap="handleLogin"
-    >微信授权登录</button>
+    <view class="action-buttons">
+      <button
+        class="wechat-login-button {{!agreed || loggingIn ? 'wechat-login-button--disabled' : ''}}"
+        disabled="{{!agreed || loggingIn}}"
+        hover-class="wechat-login-button--pressed"
+        bindtap="handleLogin"
+      >同意并继续</button>
+
+      <button
+        class="decline-button"
+        disabled="{{loggingIn}}"
+        hover-class="decline-button--pressed"
+        bindtap="handleDecline"
+      >暂不同意，返回</button>
+    </view>
 
     <view class="agreement-row">
       <view

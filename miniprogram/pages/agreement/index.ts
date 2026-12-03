@@ -55,10 +55,29 @@ Page({
     })
   },
 
+  handleDecline() {
+    if (this.data.loggingIn) return
+    this.navigateAfterDecline()
+  },
+
   navigateAfterLogin() {
     if (getCurrentPages().length > 1) {
       wx.navigateBack({
         delta: 1,
+        fail: () => {
+          wx.switchTab({ url: '/pages/index/index' })
+        },
+      })
+      return
+    }
+
+    wx.switchTab({ url: '/pages/index/index' })
+  },
+
+  navigateAfterDecline() {
+    if (getCurrentPages().length > 2) {
+      wx.navigateBack({
+        delta: 2,
         fail: () => {
           wx.switchTab({ url: '/pages/index/index' })
         },
