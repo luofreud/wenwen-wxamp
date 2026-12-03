@@ -53,6 +53,8 @@ interface MinePageRuntime {
 }
 
 const DEFAULT_WECHAT_AVATAR = 'https://thirdwx.qlogo.cn/mmopen/vi_32/POgEwh4mIHO4nibH0KlMECNjjGxQUq24ZEaGT4poC6icRiccVGKSyXwibcPq4BWmiaIGuG1icwxaQX6grC9VemZoJ8rg/132'
+const AGREEMENT_ACCEPTED_STORAGE_KEY = 'agreementAccepted'
+const AGREEMENT_PAGE_URL = '/pages/agreement/index'
 
 const PROFILE_ZODIACS: ProfileZodiac[] = [
   { end: 120, name: '摩羯座', icon: '/assets/constellation/capricorn.svg', tone: 'blue' },
@@ -150,6 +152,8 @@ const minePageRuntime = new WeakMap<object, MinePageRuntime>()
 
 Page({
   data: {
+    agreementAccepted: false,
+    isRedirectingToAgreement: false,
     navigationReady: false,
     navigationBarHeight: 0,
     statusBarHeight: 0,
@@ -179,6 +183,73 @@ Page({
   },
 
   onLoad() {
+    if (!this.ensureAgreementAccepted()) return
+    this.initializePage()
+  },
+
+  onShow() {
+    if (!this.ensureAgreementAccepted()) return
+    this.initializePage()
+    if (!this.data.navigationReady) {
+      this.initNavigation()
+    }
+    void this.loadUserProfile()
+    void this.loadCheckInStatus()
+  },
+
+  onHide() {
+    if (!this.data.agreementAccepted && this.data.isRedirectingToAgreement) {
+      this.setData({ isRedirectingToAgreement: false })
+    }
+  },
+
+  onUnload() {
+    const runtime = minePageRuntime.get(this)
+    runtime?.unsubscribeCheckIn()
+    runtime?.unsubscribeProfile()
+    minePageRuntime.delete(this)
+  },
+
+  ensureAgreementAccepted(): boolean {
+    let agreementAccepted = false
+    try {
+      const storedValue: unknown = wx.getStorageSync(AGREEMENT_ACCEPTED_STORAGE_KEY)
+      agreementAccepted = storedValue === true
+    } catch (error) {
+      console.warn('读取协议同意状态失败', error)
+    }
+
+    if (agreementAccepted) {
+      if (!this.data.agreementAccepted || this.data.isRedirectingToAgreement) {
+        this.setData({
+          agreementAccepted: true,
+          isRedirectingToAgreement: false,
+        })
+      }
+      return true
+    }
+
+    if (this.data.agreementAccepted) {
+      this.setData({
+        agreementAccepted: false,
+        navigationReady: false,
+      })
+    }
+    if (this.data.isRedirectingToAgreement) return false
+
+    this.setData({ isRedirectingToAgreement: true })
+    wx.navigateTo({
+      url: AGREEMENT_PAGE_URL,
+      fail: () => {
+        wx.reLaunch({ url: AGREEMENT_PAGE_URL })
+      },
+    })
+    return false
+  },
+
+  initializePage() {
+    if (minePageRuntime.has(this)) return
+
     const runtime: MinePageRuntime = {
       unsubscribeCheckIn: checkInStore.subscribe((state) => {
         this.applyCheckInState(state)
@@ -189,21 +260,6 @@ Page({
     }
     minePageRuntime.set(this, runtime)
     this.initNavigation()
-  },
-
-  onShow() {
-    if (!this.data.navigationReady) {
-      this.initNavigation()
-    }
-    void this.loadUserProfile()
-    void this.loadCheckInStatus()
-  },
-
-  onUnload() {
-    const runtime = minePageRuntime.get(this)
-    runtime?.unsubscribeCheckIn()
-    runtime?.unsubscribeProfile()
-    minePageRuntime.delete(this)
   },
 
   initNavigation() {

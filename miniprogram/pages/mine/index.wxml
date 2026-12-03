@@ -1,6 +1,6 @@
 <!-- pages/mine/index.wxml -->
 <view
-  wx:if="{{navigationReady}}"
+  wx:if="{{agreementAccepted && navigationReady}}"
   class="mine-page"
 >
   <view

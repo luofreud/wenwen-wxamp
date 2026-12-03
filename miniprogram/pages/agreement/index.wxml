@@ -21,7 +21,7 @@
       disabled="{{!agreed || loggingIn}}"
       hover-class="wechat-login-button--pressed"
       bindtap="handleLogin"
-    >微信快捷登录</button>
+    >微信授权登录</button>
 
     <view class="agreement-row">
       <view

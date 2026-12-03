@@ -33,10 +33,6 @@ interface UploadOptions {
   name: string
 }
 
-const AGREEMENT_ACCEPTED_STORAGE_KEY = 'agreementAccepted'
-const AGREEMENT_PAGE_ROUTE = 'pages/agreement/index'
-const AGREEMENT_PAGE_URL = `/${AGREEMENT_PAGE_ROUTE}`
-
 const isRecord = (value: unknown): value is Record<string, unknown> => {
   return typeof value === 'object' && value !== null
 }
@@ -157,57 +153,8 @@ export default class WechatHttpClient {
     this.refreshToken = null
   }
 
-  private ensureAgreementAccepted(): Promise<void> {
-    let agreementAccepted = false
-    try {
-      const storedValue: unknown = wx.getStorageSync(AGREEMENT_ACCEPTED_STORAGE_KEY)
-      agreementAccepted = storedValue === true
-    } catch (error) {
-      console.warn('读取协议同意状态失败', error)
-    }
-
-    if (agreementAccepted) {
-      return Promise.resolve()
-    }
-
-    this.navigateToAgreementPage()
-    return Promise.reject(new Error('Agreement acceptance is required'))
-  }
-
-  private navigateToAgreementPage(): void {
-    wx.nextTick(() => {
-      this.performAgreementNavigation()
-    })
-  }
-
-  private performAgreementNavigation(): void {
-    const pages = getCurrentPages()
-    const currentRoute = pages[pages.length - 1]?.route
-    if (currentRoute === AGREEMENT_PAGE_ROUTE) {
-      return
-    }
-
-    if (pages.length === 0) {
-      wx.reLaunch({ url: AGREEMENT_PAGE_URL })
-      return
-    }
-
-    wx.navigateTo({
-      url: AGREEMENT_PAGE_URL,
-      fail: () => {
-        wx.redirectTo({
-          url: AGREEMENT_PAGE_URL,
-          fail: () => {
-            wx.reLaunch({ url: AGREEMENT_PAGE_URL })
-          },
-        })
-      },
-    })
-  }
-
   private login(): Promise<void> {
-    return this.ensureAgreementAccepted()
-      .then(() => this.getLoginCode())
+    return this.getLoginCode()
       .then((code) => this.requestAuthTokens(this.config.loginUrl, { code }))
       .then((tokens) => this.saveTokens(tokens))
   }
