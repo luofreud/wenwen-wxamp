@@ -37,7 +37,7 @@ interface CreateArchiveParams {
   remark?: string
 }
 
-type UpdateArchiveParams = Partial<CreateArchiveParams>
+type UpdateArchiveParams = Partial<Omit<CreateArchiveParams, 'gender'>>
 
 const getArchives = (): Promise<ApiResponse<Archive[]>> => {
   return http<Archive[]>({

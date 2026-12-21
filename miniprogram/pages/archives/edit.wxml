@@ -32,7 +32,7 @@
   <block wx:else>
     <view class="form-card">
       <view class="form-item">
-        <text class="field-label field-label--required">配置名称</text>
+        <text class="field-label field-label--required">档案名称</text>
         <input
           class="field-input"
           value="{{name}}"
@@ -43,7 +43,7 @@
         />
       </view>
 
-      <view class="form-item">
+      <view wx:if="{{false}}" class="form-item">
         <text class="field-label field-label--required">视角模式</text>
         <view class="gender-options">
           <view

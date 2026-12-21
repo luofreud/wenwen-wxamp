@@ -127,7 +127,7 @@ Page({
     remark: '',
     nameMaxLength: NAME_MAX_LENGTH,
     remarkMaxLength: REMARK_MAX_LENGTH,
-    gender: 2 as Gender,
+    gender: 0 as Gender,
     birthDate: '',
     birthTime: '',
     birthPlaceText: '',
@@ -437,10 +437,6 @@ Page({
       wx.showToast({ title: `姓名不超过${NAME_MAX_LENGTH}字`, icon: 'none' })
       return null
     }
-    if (this.data.gender !== 1 && this.data.gender !== 2) {
-      wx.showToast({ title: '请选择性别', icon: 'none' })
-      return null
-    }
     if (!this.data.birthDate || !this.data.birthTime) {
       wx.showToast({ title: '请选择出生日期和时间', icon: 'none' })
       return null
@@ -517,10 +513,9 @@ Page({
     if (!initialForm) return {}
 
     const params: UpdateArchiveParams = {}
-    const keys: Array<keyof ArchiveFormSnapshot> = [
+    const keys: Array<keyof UpdateArchiveParams> = [
       'name',
       'remark',
-      'gender',
       'birth_time',
       'birth_place',
       'birth_longitude',
