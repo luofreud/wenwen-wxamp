@@ -28,7 +28,7 @@ function resolveWebViewPage(type: string | undefined): WebViewPage {
 
 Page({
   data: {
-    url: WEBVIEW_PAGES.service.url,
+    url: WEBVIEW_PAGES.service.url as WebViewPage['url'],
   },
 
   onLoad(options: WebViewPageOptions) {

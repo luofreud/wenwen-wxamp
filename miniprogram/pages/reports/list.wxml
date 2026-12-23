@@ -32,3 +32,4 @@
     <text class="empty-state__description">完成测评后，生成的报告会展示在这里</text>
   </view>
 </view>
+<account-notice />

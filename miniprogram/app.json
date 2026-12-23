@@ -13,6 +13,9 @@
     "pages/agreement/index",
     "pages/webview/index"
   ],
+  "usingComponents": {
+    "account-notice": "/components/account-notice/index"
+  },
   "window": {
     "navigationBarTextStyle": "black",
     "navigationStyle": "custom"

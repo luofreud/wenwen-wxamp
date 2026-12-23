@@ -1,0 +1,14 @@
+<view wx:if="{{notice}}" class="screen">
+  <view class="card">
+    <view wx:if="{{restriction === 'cancelling'}}" class="hourglass" aria-hidden="true" />
+    <view wx:else class="lock" aria-hidden="true" />
+    <view class="title">{{notice.title}}</view>
+    <view class="message">{{notice.message}}</view>
+    <view wx:if="{{feedback}}" class="feedback">{{feedback}}</view>
+    <button class="retry" loading="{{loading}}" disabled="{{loading}}" bindtap="retry">{{notice.action}}</button>
+    <button class="exit" bindtap="exit">退出小程序</button>
+  </view>
+</view>
+<block wx:else>
+  <slot />
+</block>

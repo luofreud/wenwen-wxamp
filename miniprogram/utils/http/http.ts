@@ -80,6 +80,8 @@ const http = <T = unknown>({
   })
 }
 
+export const retryLogin = (): Promise<void> => client.retryLogin()
+
 const logout = (): Promise<void> => client.logout()
 
 const upload = <T = unknown>(url: string, filePath: string): Promise<ApiResponse<T>> => {

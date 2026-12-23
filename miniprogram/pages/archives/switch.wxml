@@ -92,3 +92,4 @@
     >确认选择</button>
   </view>
 </view>
+<account-notice />

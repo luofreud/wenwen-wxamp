@@ -140,3 +140,4 @@
     </button>
   </view>
 </view>
+<account-notice />

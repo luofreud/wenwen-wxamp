@@ -238,3 +238,4 @@
     </view>
   </scroll-view>
 </view>
+<account-notice />

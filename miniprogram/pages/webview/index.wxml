@@ -1,2 +1,4 @@
 <!-- pages/webview/index.wxml -->
-<web-view src="{{url}}"></web-view>
+<account-notice>
+  <web-view src="{{url}}"></web-view>
+</account-notice>

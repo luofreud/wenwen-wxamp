@@ -1,3 +1,5 @@
+import { resolveRestriction, setRestriction } from './account-restriction'
+
 type RequestOptions = WechatMiniprogram.RequestOption
 type RequestResponse = Pick<WechatMiniprogram.RequestSuccessCallbackResult, 'data' | 'statusCode' | 'header'>
 type RequestInterceptor = (
@@ -69,6 +71,7 @@ export default class WechatHttpClient {
 
   private accessToken: string | null = null
   private refreshToken: string | null = null
+  private restrictionError: Error | null = null
   private authenticationPromise: Promise<void> | null = null
   private requestInterceptors: RequestInterceptor[] = []
   private responseInterceptors: ResponseInterceptor[] = []
@@ -120,7 +123,14 @@ export default class WechatHttpClient {
           const message = typeof result?.msg === 'string'
             ? result.msg
             : 'Authentication failed'
-          reject(new Error(message))
+          const error = new Error(message)
+          const restriction = resolveRestriction(result?.code ?? response.statusCode, message)
+          if (restriction) {
+            this.clearTokens()
+            this.restrictionError = error
+            setRestriction(restriction)
+          }
+          reject(error)
         },
         fail: reject,
       })
@@ -146,6 +156,8 @@ export default class WechatHttpClient {
   private saveTokens(tokens: AuthTokens): void {
     this.accessToken = tokens.accessToken
     this.refreshToken = tokens.refreshToken
+    this.restrictionError = null
+    setRestriction(null)
   }
 
   private clearTokens(): void {
@@ -182,19 +194,30 @@ export default class WechatHttpClient {
     return this.authenticationPromise
   }
 
+  retryLogin(): Promise<void> {
+    return this.runAuthentication(() => this.login())
+  }
+
   private ensureAuthenticated(): Promise<void> {
+    if (this.restrictionError) {
+      return Promise.reject(this.restrictionError)
+    }
+
     if (this.accessToken) {
       return Promise.resolve()
     }
 
-    return this.runAuthentication(() => this.login())
+    return this.retryLogin()
   }
 
   private recoverAuthentication(): Promise<void> {
+    if (this.restrictionError) return Promise.reject(this.restrictionError)
+
     return this.runAuthentication(async () => {
       try {
         await this.refresh()
-      } catch {
+      } catch (error) {
+        if (this.restrictionError) throw error
         this.clearTokens()
         await this.login()
       }
