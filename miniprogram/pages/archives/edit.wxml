@@ -32,7 +32,7 @@
   <block wx:else>
     <view class="form-card">
       <view class="form-item">
-        <text class="field-label field-label--required">档案名称</text>
+        <text class="field-label field-label--required">名称</text>
         <input
           class="field-input"
           value="{{name}}"
@@ -82,7 +82,7 @@
       </view>
 
       <view class="form-item">
-        <text class="field-label field-label--required">观测时间</text>
+        <text class="field-label field-label--required">时间</text>
         <view class="birth-datetime">
           <picker
             class="birth-picker birth-picker--date"
@@ -115,7 +115,7 @@
       </view>
 
       <city-cascade-picker
-        label="观测地点"
+        label="地点"
         placeholder="选择城市或经纬度"
         variant="form"
         required="{{true}}"

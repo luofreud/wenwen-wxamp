@@ -1,3 +1,4 @@
+import { resolvePlanetAngles } from './planet-layout'
 import ixingpanGlyphs, { VectorGlyph, VectorGlyphCommand } from '../../assets/fonts/ixingpan-glyphs'
 import ixingpanCnGlyphs from '../../assets/fonts/ixingpancn-glyphs'
 import { requestXingpan } from '../../services/index'
@@ -41,6 +42,7 @@ interface PlanetAspect {
 }
 
 interface Planet {
+  planet_english?: string
   code_name: string
   longitude: number
   planet_chinese: string
@@ -386,32 +388,6 @@ function pointOnCircle(center: Point, radius: number, longitude: number, ascDegr
 function houseMidAngle(house: House, nextHouse: House): number {
   const width = normalizeAngle(nextHouse.longitude - house.longitude)
   return normalizeAngle(house.longitude + width / 2)
-}
-
-function resolvePlanetAngles(planets: Planet[]): Record<string, number> {
-  const angles: Record<string, number> = {}
-  planets.forEach((planet) => {
-    angles[planet.code_name] = normalizeAngle(planet.longitude)
-  })
-
-  const minimumSeparation = Math.min(11, 360 / Math.max(planets.length, 1))
-  for (let iteration = 0; iteration < 18; iteration += 1) {
-    const ordered = [...planets].sort((left, right) => angles[left.code_name] - angles[right.code_name])
-    let changed = false
-    ordered.forEach((planet, index) => {
-      const next = ordered[(index + 1) % ordered.length]
-      const currentAngle = angles[planet.code_name]
-      const nextAngle = angles[next.code_name]
-      const distance = normalizeAngle(nextAngle - currentAngle)
-      if (distance >= minimumSeparation) return
-      const shift = (minimumSeparation - distance) / 2
-      angles[planet.code_name] = normalizeAngle(currentAngle - shift)
-      angles[next.code_name] = normalizeAngle(nextAngle + shift)
-      changed = true
-    })
-    if (!changed) break
-  }
-  return angles
 }
 
 function getPixelRatio(): number {
@@ -773,7 +749,7 @@ Component({
       )
       this.drawAspects(context, center, themeName === 'classic' ? fourthInner * 0.75 : fourthInner, ascDegree, themeName, payload.planet, uiScale)
       this.drawHouseNumbers(context, center, (fourthOuter + fourthInner) / 2, ascDegree, themeName, theme, payload.house, uiScale)
-      this.drawPlanets(context, center, themeName === 'classic' ? fourthInner : (secondInner + thirdInner) / 2, ascDegree, themeName, theme, style, payload.planet, uiScale)
+      this.drawPlanets(context, center, themeName === 'classic' ? fourthInner : (secondInner + thirdInner) / 2, ascDegree, themeName, theme, style, payload.planet, payload.house, uiScale)
       this.drawArcBrand(context, center, radius, uiScale)
     },
 
@@ -1165,9 +1141,10 @@ Component({
       theme: ChartTheme,
       style: ZodiacStyle,
       planets: Planet[],
+      houses: House[],
       uiScale: number,
     ) {
-      const displayAngles = resolvePlanetAngles(planets)
+      const displayAngles = resolvePlanetAngles(planets, houses)
       context.textAlign = 'center'
       context.textBaseline = 'middle'
       planets.forEach((planet) => {
